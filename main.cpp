@@ -33,6 +33,7 @@
 
 #include "ui/mainwindow.h"
 #include "ui/theme.h"
+#include "ru_strings.h"
 
 namespace {
 
@@ -264,6 +265,8 @@ int main(int argc, char **argv)
     QApplication::setAttribute(Qt::AA_UseHighDpiPixmaps);
 #endif
     TimingApp app(argc, argv);
+    static RuTranslator ruTranslator;
+    app.installTranslator(&ruTranslator);
     QApplication::setApplicationName(QStringLiteral("zt703s")); // settings key, kept from the old name
     QApplication::setOrganizationName(QStringLiteral("zoyi"));
 #ifdef Q_OS_MACOS
